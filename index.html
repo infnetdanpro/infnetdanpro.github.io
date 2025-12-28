@@ -512,14 +512,18 @@ How can this user optimize their training for the best results and perfomance? P
         
         // Call Ollama API
         async function callOllamaAPI(prompt) {
+			
+			const apiKeyStorageValue = localStorage.getItem('apiKey');
+			const modelNameValue = localStorage.getItem('modelName');
+			
             const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': 'Bearer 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'
+                    'Authorization': `Bearer ${apiKeyStorageValue}`
                 },
                 body: JSON.stringify({
-                    model: 'allenai/olmo-3.1-32b-think:free',
+                    model: modelNameValue,
                     prompt: prompt,
                     stream: false
                 })
